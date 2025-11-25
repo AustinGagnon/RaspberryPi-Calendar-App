@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>Family Members</h1>
+
+<div class="card" style="display: block;">
+    <h3>Add New Member</h3>
+    <form action="/users/add" method="post" style="display: flex; gap: 10px; align-items: flex-end;">
+        <div style="flex-grow: 1;">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Name" required style="margin-bottom: 0;">
+        </div>
+        <div>
+            <label for="color">Color</label>
+            <input type="color" id="color" name="color" value="#03DAC6"
+                style="height: 38px; width: 50px; padding: 0; border: none; background: none;">
+        </div>
+        <button type="submit" class="btn">Add</button>
+    </form>
+</div>
+
+<h3>Current Members</h3>
+{% for user_id, user in users.items() %}
+<div class="card">
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 20px; height: 20px; border-radius: 50%; background-color: {{ user.color }};"></div>
+        <span style="font-size: 1.2em;">{{ user.name }}</span>
+    </div>
+    <form action="/users/delete/{{ user_id }}" method="post" style="margin: 0;">
+        <button type="submit" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8em;">Delete</button>
+    </form>
+</div>
+{% else %}
+<p style="text-align: center; color: #888;">No family members added yet.</p>
+{% endfor %}
+
+<div style="text-align: center; margin-top: 20px;">
+    <a href="/" style="color: #BB86FC;">Back to Events</a>
+</div>
+{% endblock %}

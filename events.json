@@ -1,0 +1,77 @@
+{
+    "2025-11-27": [
+        {
+            "title": "Thanksgiving!",
+            "user_ids": [
+                "edc8a8ed-e333-481c-a397-053977e8f10b",
+                "fa383ed3-155f-47dd-8dae-9d5611e06d48",
+                "07bd0547-014f-4084-af1f-0edc9833ca61",
+                "80e79734-a935-44ba-92ce-023613834536"
+            ]
+        }
+    ],
+    "2025-11-23": [
+        {
+            "title": "Duration Test Event",
+            "user_ids": [],
+            "start_time": "10:00",
+            "end_time": "11:00",
+            "is_all_day": false
+        },
+        {
+            "title": "Grandma Visits",
+            "user_ids": [],
+            "start_time": "",
+            "end_time": "",
+            "is_all_day": true
+        },
+        {
+            "title": "Unassigned Event",
+            "user_ids": [],
+            "start_time": "12:00",
+            "end_time": "12:30",
+            "is_all_day": false
+        },
+        {
+            "title": "Unassigned Event",
+            "user_ids": [],
+            "start_time": "12:00",
+            "end_time": "12:30",
+            "is_all_day": false
+        }
+    ],
+    "2025-11-26": [
+        {
+            "title": "Austin Off Work",
+            "user_ids": [
+                "edc8a8ed-e333-481c-a397-053977e8f10b"
+            ],
+            "start_time": "",
+            "end_time": "",
+            "is_all_day": true
+        }
+    ],
+    "2025-11-28": [
+        {
+            "title": "Dentist Appointment",
+            "user_ids": [
+                "07bd0547-014f-4084-af1f-0edc9833ca61",
+                "80e79734-a935-44ba-92ce-023613834536"
+            ],
+            "start_time": "09:30",
+            "end_time": "10:30",
+            "is_all_day": false
+        }
+    ],
+    "2025-11-25": [
+        {
+            "title": "Drive Grandma to Adams house",
+            "user_ids": [
+                "edc8a8ed-e333-481c-a397-053977e8f10b"
+            ],
+            "start_time": "21:00",
+            "end_time": "00:00",
+            "is_all_day": false
+        }
+    ]
+}

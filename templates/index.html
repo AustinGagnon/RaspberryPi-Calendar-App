@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>Upcoming Events</h1>
+<div style="text-align: center; margin-bottom: 20px;">
+    <a href="/add" class="btn">Add New Event</a>
+    <a href="/users" class="btn" style="background-color: #BB86FC; margin-left: 10px;">Manage Family</a>
+</div>
+
+{% for date, events in all_events.items()|sort %}
+<h3 style="color: #03DAC6; border-bottom: 1px solid #333; padding-bottom: 5px;">{{ date }}</h3>
+{% for event in events %}
+<div class="card">
+    <div style="display: flex; flex-direction: column;">
+        {% if event is string %}
+        <span>{{ event }}</span>
+        {% else %}
+        <div style="display: flex; align-items: center; gap: 10px;">
+            {% if not event.is_all_day %}
+            <span style="color: #888; font-size: 0.9em; min-width: 90px;">
+                {{ event.start_time }} - {{ event.end_time }}
+            </span>
+            {% else %}
+            <span style="color: #888; font-size: 0.9em; min-width: 90px;">All Day</span>
+            {% endif %}
+            <span style="font-weight: bold;">{{ event.title }}</span>
+        </div>
+        <div style="display: flex; gap: 5px; margin-top: 5px;">
+            {% for uid in event.user_ids %}
+            {% if users[uid] %}
+            <div style="width: 10px; height: 10px; border-radius: 50%; background-color: {{ users[uid].color }};"
+                title="{{ users[uid].name }}"></div>
+            {% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    <form action="/delete/{{ date }}/{{ loop.index0 }}" method="post" style="margin: 0;">
+        <button type="submit" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8em;">Delete</button>
+    </form>
+</div>
+{% endfor %}
+{% else %}
+<p style="text-align: center; color: #888;">No upcoming events found.</p>
+{% endfor %}
+{% endblock %}
